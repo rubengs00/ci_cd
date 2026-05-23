@@ -1,6 +1,6 @@
 FROM node:20-alpine3.20
 
-LABEL maintainer="alumno@example.com"
+LABEL maintainer="rubengarciasanchez06z@gmail.com"
 LABEL org.opencontainers.image.title="cicd-practice-alpine"
 LABEL org.opencontainers.image.description="API Express para practica CI/CD sobre Alpine Linux"
 
