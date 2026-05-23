@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+dist/
+release/
+reports/
+.env
+.env.*
+npm-debug.log*
+.npm-cache/
+.docker-config/
+Dockerfile*.tmp
+Microsoft/

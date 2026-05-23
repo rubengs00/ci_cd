@@ -1,0 +1,38 @@
+FROM node:20-bookworm-slim
+
+LABEL maintainer="alumno@example.com"
+LABEL org.opencontainers.image.title="cicd-practice-bookworm"
+LABEL org.opencontainers.image.description="API Express para practica CI/CD sobre Debian Bookworm"
+
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV APP_HOME=/app
+
+WORKDIR ${APP_HOME}
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends dumb-init ca-certificates \
+  && rm -rf /var/lib/apt/lists/* \
+  && groupadd --system appgroup \
+  && useradd --system --gid appgroup --home-dir ${APP_HOME} --no-create-home appuser
+
+COPY package*.json ./
+RUN npm ci --omit=dev \
+  && npm cache clean --force
+
+COPY src ./src
+
+RUN mkdir -p ${APP_HOME}/logs \
+  && chown -R appuser:appgroup ${APP_HOME}
+
+USER appuser
+
+VOLUME ["/app/logs"]
+EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+
+ENTRYPOINT ["dumb-init", "--"]
+CMD ["node", "src/server.js"]
+
