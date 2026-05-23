@@ -1,6 +1,6 @@
 FROM node:20-bookworm-slim
 
-LABEL maintainer="alumno@example.com"
+LABEL maintainer="rubengarciasanchez06z@gmail.com"
 LABEL org.opencontainers.image.title="cicd-practice-bookworm"
 LABEL org.opencontainers.image.description="API Express para practica CI/CD sobre Debian Bookworm"
 
