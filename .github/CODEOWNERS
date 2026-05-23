@@ -1,5 +1,3 @@
-# Sustituye @tu-usuario-github por el usuario o equipo real del repositorio.
-* @tu-usuario-github
-.github/workflows/ @tu-usuario-github
-Dockerfile.* @tu-usuario-github
-
+* @rubengs00
+.github/workflows/ @rubengs00
+Dockerfile.* @rubengs00
